@@ -6,57 +6,56 @@
 		"email": "web@santiagomartin.dev"
 	},
 	"engines": {
-		"node": ">=16"
+		"node": "26.x"
 	},
 	"version": "4.0.0",
 	"private": true,
 	"scripts": {
 		"dev": "next dev",
-		"build:rss": "TS_NODE_PROJECT=\"tsconfig.cli.json\" ts-node -r dotenv/config ./bin/rss.ts",
-		"build": "yarn build:rss && next build",
+		"build:rss": "node --env-file-if-exists=.env ./bin/rss.mts",
+		"build": "pnpm build:rss && next build",
 		"start": "next start",
-		"lint": "next lint"
+		"lint": "eslint .",
+		"typecheck": "next typegen && tsc --noEmit"
 	},
 	"dependencies": {
-		"@tailwindcss/typography": "^0.4.1",
-		"@vercel/analytics": "^0.1.6",
-		"@vercel/og": "^0.0.20",
-		"autoprefixer": "^10.3.7",
-		"classnames": "^2.3.1",
-		"dotenv": "^16.0.3",
-		"feed": "^4.2.2",
+		"@tailwindcss/postcss": "^4.3.5",
+		"@tailwindcss/typography": "^0.5.20",
+		"@vercel/analytics": "^2.0.1",
+		"classnames": "^2.5.1",
+		"feed": "^5.2.1",
 		"gray-matter": "^4.0.3",
-		"next": "12",
-		"next-mdx-remote": "^3.0.5",
-		"next-themes": "^0.0.15",
-		"outstatic": "^0.0.36-canary.1",
-		"postcss": "^8.3.9",
-		"prosemirror-dropcursor": "^1.6.1",
-		"prosemirror-gapcursor": "^1.3.1",
-		"prosemirror-history": "^1.3.0",
-		"react": "^17.0.2",
-		"react-dom": "^17.0.2",
-		"rehype-img-size": "^0.0.1",
-		"tailwind-underline-utils": "^1.1.3",
-		"tailwindcss": "^2.2.16"
+		"next": "^16.5.3",
+		"next-mdx-remote": "^6.0.0",
+		"next-themes": "^0.4.6",
+		"outstatic": "^2.2.6",
+		"postcss": "^8.5.35",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"rehype-raw": "^7.0.0",
+		"remark-gfm": "^4.0.1",
+		"tailwindcss": "^4.3.5",
+		"tw-animate-css": "^1.5.0"
 	},
 	"devDependencies": {
-		"@next/eslint-plugin-next": "^11.1.2",
-		"@santima10/eslint-config": "2.0.1",
-		"@types/node": "^17.0.12",
-		"@types/react": "17.0.27",
-		"@typescript-eslint/eslint-plugin": "^4.33.0",
-		"eslint": "7",
-		"eslint-config-next": "11.1.2",
-		"eslint-config-prettier": "^8.3.0",
-		"eslint-plugin-import": "^2.24.2",
-		"eslint-plugin-jest": "^25.0.1",
-		"eslint-plugin-prettier": "^4.0.0",
-		"eslint-plugin-react": "^7.26.1",
-		"eslint-plugin-simple-import-sort": "^7.0.0",
-		"prettier": "^2.4.1",
-		"ts-node": "^10.9.1",
-		"typescript": "4.4.3"
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"eslint": "^9.39.5",
+		"eslint-config-next": "^16.5.3",
+		"eslint-config-prettier": "^10.3.0",
+		"eslint-plugin-prettier": "^5.5.7",
+		"eslint-plugin-simple-import-sort": "^14.0.0",
+		"prettier": "^3.10.3",
+		"typescript": "^6.0.3"
 	},
-	"prettier": "@santima10/eslint-config/.prettierrc.json"
+	"prettier": {
+		"useTabs": true,
+		"tabWidth": 2,
+		"singleQuote": true,
+		"quoteProps": "consistent",
+		"trailingComma": "all",
+		"printWidth": 100
+	},
+	"packageManager": "pnpm@12.31.0"
 }

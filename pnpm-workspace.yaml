@@ -1,0 +1,4 @@
+# Outstatic pins an exact Tailwind version as a peer dependency, but it ships
+# its dashboard CSS already compiled and never imports Tailwind at runtime.
+overrides:
+  'outstatic>tailwindcss:peer': '4'

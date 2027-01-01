@@ -1,14 +1,13 @@
 import type { GetStaticPaths, GetStaticProps, NextPage } from 'next';
-import { MDXRemoteSerializeResult } from 'next-mdx-remote';
-import { serialize } from 'next-mdx-remote/serialize';
 import { getDocumentBySlug, getDocumentPaths } from 'outstatic/server';
 
 import Container from '../../components/Container';
-import MDXContainer from '../../components/OutstaticMDXContainer';
+import { OutstaticMDXContainer } from '../../components/MDXContainer';
+import { type MarkdownSource, serializeMarkdown } from '../../lib/content';
 
 interface Props {
 	page: {
-		content: MDXRemoteSerializeResult<Record<string, unknown>>;
+		content: MarkdownSource;
 	};
 	githubUrl: string;
 }
@@ -18,7 +17,7 @@ const BlogPost: NextPage<Props> = ({ page, githubUrl }: Props) => {
 
 	return (
 		<Container customMeta={{ ...meta }}>
-			{page.content && <MDXContainer source={content} githubUrl={githubUrl} />}
+			{page.content && <OutstaticMDXContainer source={content} githubUrl={githubUrl} />}
 		</Container>
 	);
 };
@@ -41,11 +40,15 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
 			'content',
 		]);
 
+		if (!page) {
+			return { notFound: true };
+		}
+
 		return {
 			props: {
 				page: {
 					...page,
-					content: await serialize(page.content),
+					content: await serializeMarkdown(page.content),
 				},
 				githubUrl: `https://github.com/SantiMA10/santiagomartin.dev/edit/main/data/outstatic/content/posts/${params.slug}.md`,
 			},

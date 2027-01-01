@@ -1,3 +1,119 @@
+@import 'tailwindcss' source('../');
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--font-sans: 'JetBrains Mono', ui-sans-serif, system-ui, sans-serif;
+
+	/* Tailwind 2 palette, slightly different from the Tailwind 4 one */
+	--color-gray-100: #f3f4f6;
+	--color-gray-200: #e5e7eb;
+	--color-gray-300: #d1d5db;
+	--color-gray-400: #9ca3af;
+	--color-gray-500: #6b7280;
+	--color-gray-600: #4b5563;
+	--color-gray-700: #374151;
+	--color-gray-800: #1f2937;
+	--color-gray-900: #111827;
+	--color-blue-400: #60a5fa;
+	--color-blue-600: #2563eb;
+}
+
+@utility prose-dark {
+	--tw-prose-body: var(--color-gray-200);
+	--tw-prose-headings: var(--color-gray-100);
+	--tw-prose-links: var(--color-blue-400);
+	--tw-prose-bold: var(--color-gray-100);
+	--tw-prose-counters: var(--color-gray-500);
+	--tw-prose-bullets: var(--color-gray-500);
+	--tw-prose-hr: var(--color-gray-700);
+	--tw-prose-quotes: var(--color-gray-300);
+	--tw-prose-quote-borders: var(--color-gray-700);
+	--tw-prose-th-borders: var(--color-gray-600);
+	--tw-prose-td-borders: var(--color-gray-700);
+
+	& a:hover {
+		color: var(--color-blue-600);
+	}
+}
+
+button {
+	cursor: pointer;
+}
+
+/* Keep the look of @tailwindcss/typography 0.4: palette, images, bullets and code size */
+.prose {
+	--tw-prose-code: var(--color-gray-900);
+	--tw-prose-pre-bg: var(--color-gray-800);
+	--tw-prose-pre-code: var(--color-gray-200);
+}
+
+:root:not(.dark) .prose {
+	--tw-prose-body: var(--color-gray-700);
+	--tw-prose-headings: var(--color-gray-900);
+	--tw-prose-links: var(--color-gray-900);
+	--tw-prose-bold: var(--color-gray-900);
+	--tw-prose-counters: var(--color-gray-500);
+	--tw-prose-bullets: var(--color-gray-300);
+	--tw-prose-hr: var(--color-gray-200);
+	--tw-prose-quotes: var(--color-gray-900);
+	--tw-prose-quote-borders: var(--color-gray-200);
+	--tw-prose-th-borders: var(--color-gray-300);
+	--tw-prose-td-borders: var(--color-gray-200);
+}
+
+.prose img {
+	display: inline-block;
+	margin: auto;
+}
+
+.prose ul {
+	list-style: none;
+	padding-left: 0;
+}
+
+.prose ul > li {
+	position: relative;
+	padding-left: 1.75em;
+}
+
+.prose ul > li::before {
+	content: '';
+	position: absolute;
+	top: 0.6875em;
+	left: 0.25em;
+	width: 0.375em;
+	height: 0.375em;
+	border-radius: 50%;
+	background-color: var(--tw-prose-bullets);
+}
+
+.prose pre code {
+	font-size: inherit;
+}
+
+@media (width >= 64rem) {
+	.prose img {
+		margin-block: 1.7777778em;
+	}
+
+	.prose > img:first-child {
+		margin-top: 0;
+	}
+
+	.prose ul > li {
+		padding-left: 1.6666667em;
+	}
+
+	.prose ul > li::before {
+		top: 0.7222222em;
+		left: 0.2222222em;
+		width: 0.3333333em;
+		height: 0.3333333em;
+	}
+}
+
 #twitch-videos,
 #blog-posts {
 	display: flex;

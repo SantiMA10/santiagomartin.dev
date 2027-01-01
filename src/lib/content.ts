@@ -1,54 +1,36 @@
-import fs from 'fs';
 import matter from 'gray-matter';
-import { MDXRemoteSerializeResult } from 'next-mdx-remote';
+import type { MDXRemoteSerializeResult } from 'next-mdx-remote';
 import { serialize } from 'next-mdx-remote/serialize';
-import path from 'path';
-import imageSize from 'rehype-img-size';
+import rehypeRaw from 'rehype-raw';
+import remarkGfm from 'remark-gfm';
 
-export interface GetContentBySlug {
-	metadata: Record<string, string>;
-	source: MDXRemoteSerializeResult<Record<string, unknown>>;
-	githubUrl: string;
-}
+export type MarkdownSource = MDXRemoteSerializeResult<Record<string, unknown>>;
 
 export interface GetContentBy {
 	metadata: Record<string, string>;
-	source: MDXRemoteSerializeResult<Record<string, unknown>>;
+	source: MarkdownSource;
 }
 
-export async function getContentBySlug(slug: string): Promise<GetContentBySlug> {
-	const filePath = path.join(process.cwd(), `/data/${slug}.mdx`);
-	if (!fs.existsSync(filePath)) {
-		throw new Error('File not found');
-	}
-
-	const fileContents = fs.readFileSync(filePath, 'utf8');
-
-	const { data, content } = matter(fileContents);
-
-	const mdxSource = await serialize(content, {
+/**
+ * The content is Markdown with some raw HTML in it (e.g. `style="float: right"`),
+ * which is not valid MDX, so it is compiled as Markdown.
+ */
+export function serializeMarkdown(content: string): Promise<MarkdownSource> {
+	return serialize(content, {
 		mdxOptions: {
-			// use the image size plugin, you can also specify which folder to load images from
-			// in my case images are in /public/images/, so I just prepend 'public'
-			rehypePlugins: [[imageSize, { dir: 'public' }]],
+			format: 'md',
+			remarkPlugins: [remarkGfm],
+			rehypePlugins: [rehypeRaw],
 		},
 	});
-
-	return {
-		githubUrl: `https://github.com/SantiMA10/santiagomartin.dev/edit/main/data/${slug}.mdx`,
-		metadata: data,
-		source: mdxSource,
-	};
 }
 
 export async function getContentByUrl(url: string): Promise<GetContentBy> {
 	const response = await fetch(url);
 	const { data, content } = matter(await response.text());
 
-	const mdxSource = await serialize(content);
-
 	return {
 		metadata: data,
-		source: mdxSource,
+		source: await serializeMarkdown(content),
 	};
 }

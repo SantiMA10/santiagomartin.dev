@@ -1,7 +1,15 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
 	reactStrictMode: true,
-	swcMinify: true,
+	// Do not let `next dev` generate an AGENTS.md file
+	agentRules: false,
+	experimental: {
+		globalNotFound: true,
+		agentUpgrade: false,
+	},
+	outputFileTracingIncludes: {
+		'/api/og': ['./public/fonts/JetBrainsMono-Regular.ttf'],
+	},
 
 	async redirects() {
 		return [

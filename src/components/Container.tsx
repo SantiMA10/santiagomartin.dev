@@ -1,4 +1,4 @@
-import { useRouter } from 'next/dist/client/router';
+import { useRouter } from 'next/compat/router';
 import Head from 'next/head';
 import { PropsWithChildren } from 'react';
 
@@ -9,7 +9,7 @@ interface Props {
 	customMeta?: Record<string, string>;
 }
 
-export default function Container({ customMeta, children }: PropsWithChildren<Props>): JSX.Element {
+export default function Container({ customMeta, children }: PropsWithChildren<Props>) {
 	const router = useRouter();
 	const meta = {
 		title: 'Santiago Martín Agra – software engineer',
@@ -18,7 +18,7 @@ export default function Container({ customMeta, children }: PropsWithChildren<Pr
 		...customMeta,
 	};
 
-	const url = `https://santiagomartin.dev${router.asPath}`;
+	const url = `https://santiagomartin.dev${router?.asPath ?? ''}`;
 
 	return (
 		<div>
