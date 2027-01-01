@@ -10,7 +10,7 @@ coverImage: ''
 publishedAt: '2022-12-30T10:07:29.993Z'
 ---
 
-![](/images/nick-morrison-fhnnjk1yj7y-unsplash-Q4NT.jpg)*Foto de *[*Nick Morrison*](https://unsplash.com/@nickmorrison?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)* en *[*Unsplash*](https://unsplash.com/es/fotos/FHnnjk1Yj7Y?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+![](/images/nick-morrison-fhnnjk1yj7y-unsplash-Q4NT.jpg)*Foto de* [*Nick Morrison*](https://unsplash.com/@nickmorrison?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) *en* [*Unsplash*](https://unsplash.com/es/fotos/FHnnjk1Yj7Y?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 Esta es la segunda parte de la serie de posts sobre resumico: [parte1.](https://www.santiagomartin.dev/blog/resumico-el-bot-que-resume-audios-de-whatsapp-parte-uno)
 
@@ -28,7 +28,7 @@ Durante este proceso, al quedar cada servicio más claro, me fue posible incorpo
 
 ## ¿Google Cloud Speech to Text o Whisper?
 
-Creo que empezar por *Google Cloud Speech to Text *fue todo un acierto ya que me permitió tener una versión funciona en un par de días, pero había oído hablar tanto de *Whisper* que no podia no probarlo.
+Creo que empezar por *Google Cloud Speech to Text* fue todo un acierto ya que me permitió tener una versión funciona en un par de días, pero había oído hablar tanto de *Whisper* que no podia no probarlo.
 
 Como ahora tenía una interfaz definida para el servicio que hacía la transcripción cambiar uno por otro debía ser sencillo... ¿no?
 
@@ -46,13 +46,13 @@ Al final la misma base de código desplegada en dos servicios diferentes cada un
 
 ### Entonces cual es "mejor"
 
-Pues en mi caso diría que *Whisper *es cierto que con los recursos que tengo ahora mismo asignados (2GiB y 1vCPU) va mucho más lento que la opción de Google, pero tiene un punto a favor insalvable y es que añade signos de puntuación a las transcripciones.
+Pues en mi caso diría que *Whisper* es cierto que con los recursos que tengo ahora mismo asignados (2GiB y 1vCPU) va mucho más lento que la opción de Google, pero tiene un punto a favor insalvable y es que añade signos de puntuación a las transcripciones.
 
 Os pongo un ejemplo: "podemos quedar mañana por la mañana a las 5 u otro día." vs "podemos quedar mañana por la mañana, a las 5 u otro día."
 
 Las palabras son las mismas, pero esa coma cambia completamente el sentido, de querer quedar a las 5 de mañana a ser una opción más en la lista de opciones.
 
-Por eso me quedo con *Whisper *y más si después de la transcripción quieres hacer un resumen.
+Por eso me quedo con *Whisper* y más si después de la transcripción quieres hacer un resumen.
 
 # Documentación
 
