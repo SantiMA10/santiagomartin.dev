@@ -1,9 +1,10 @@
 import type { GetStaticPaths, GetStaticProps, NextPage } from 'next';
-import { getDocumentBySlug, getDocumentPaths } from 'outstatic/server';
+import { getDocumentPaths } from 'outstatic/server';
 
 import Container from '../../components/Container';
 import { OutstaticMDXContainer } from '../../components/MDXContainer';
 import { type MarkdownSource, serializeMarkdown } from '../../lib/content';
+import { getDocumentBySlug } from '../../lib/documents';
 
 interface Props {
 	page: {

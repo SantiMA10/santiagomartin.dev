@@ -1,8 +1,8 @@
 import type { GetStaticProps, NextPage } from 'next';
 import Link from 'next/link';
-import { getDocuments } from 'outstatic/server';
 
 import Container from '../../components/Container';
+import { getDocuments } from '../../lib/documents';
 
 interface Post {
 	slug: string;
@@ -35,7 +35,7 @@ const Blog: NextPage<Props> = ({ allPosts }: Props) => {
 export default Blog;
 
 export const getStaticProps: GetStaticProps<Props> = async () => {
-	const allPosts = getDocuments('posts', ['title', 'publishedAt', 'slug']) as unknown as Post[];
+	const allPosts = getDocuments('posts', ['title', 'publishedAt', 'slug']);
 
 	return {
 		props: { allPosts },
