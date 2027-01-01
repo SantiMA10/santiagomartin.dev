@@ -1,11 +1,11 @@
 {
-  "commit": "",
-  "generated": "2027-01-01T10:10:07.933Z",
+  "commit": "aaadcb31ce421129950c7fa9d1756b7564f0d988",
+  "generated": "2027-01-01T10:16:16.641Z",
   "metadata": [
     {
       "__outstatic": {
-        "commit": "",
-        "hash": "595696841",
+        "commit": "aaadcb31ce421129950c7fa9d1756b7564f0d988",
+        "hash": "3682779684",
         "path": "data/outstatic/content/posts/hola-deno.md"
       },
       "author": {
