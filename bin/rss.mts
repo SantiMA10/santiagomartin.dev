@@ -1,6 +1,7 @@
-import { Feed } from 'feed';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+
+import { Feed } from 'feed';
 import { getDocuments } from 'outstatic/server';
 
 (async function run() {
@@ -29,11 +30,10 @@ import { getDocuments } from 'outstatic/server';
 			id: post.slug,
 			link: `https://santiagomartin.dev/blog/${post.slug}`,
 			description: post.description,
-			image: `https://santiagomartin.dev/api/og?title=${post.title}`,
 			author: [author],
 			date: new Date(post.publishedAt),
 		});
 	});
 
-	await writeFile(join(__dirname, '../public/rss.xml'), feed.atom1());
+	await writeFile(join(import.meta.dirname, '../public/rss.xml'), feed.atom1());
 })();

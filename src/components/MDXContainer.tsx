@@ -1,58 +1,42 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { MDXRemote, MDXRemoteSerializeResult } from 'next-mdx-remote';
-import { AnchorHTMLAttributes, ComponentProps, DetailedHTMLProps } from 'react';
+import { MDXRemote } from 'next-mdx-remote';
+import type { ComponentProps } from 'react';
+
+import type { MarkdownSource } from '../lib/content';
 
 interface Props {
-	source: MDXRemoteSerializeResult<Record<string, unknown>>;
+	source: MarkdownSource;
 	githubUrl?: string;
 }
 
 const components = {
-	img: (props: ComponentProps<typeof Image> & { style?: string }) => {
-		if (props.src.toString().includes('http') && typeof props.src === 'string') {
-			const styles = props.style?.split(';').reduce((all, style) => {
-				const [name, value] = style.split(':');
-
-				return {
-					...all,
-					[name]: value,
-				};
-			}, {});
-
-			return (
-				// eslint-disable-next-line @next/next/no-img-element
-				<img
-					src={props.src}
-					alt={props?.alt}
-					width={props?.width}
-					height={props?.height}
-					style={styles}
-				/>
-			);
+	a: ({ href, ...props }: ComponentProps<'a'>) => {
+		if (href?.includes('http')) {
+			return <a {...props} href={href} target="_black" rel="noreferrer" />;
 		}
 
-		return <Image alt={props.alt} layout="responsive" loading="lazy" {...props} />;
-	},
-	a: (props: DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>) => {
-		if (props?.href?.includes('http')) {
-			return <a {...props} target="_black" rel="noreferrer" />;
-		}
-
-		const { href, ...otherProps } = props;
-
-		return (
-			<Link href={href || '#'}>
-				<a {...otherProps} />
-			</Link>
-		);
+		return <Link {...props} href={href || '#'} />;
 	},
 };
 
-export default function OldMDXContainer({ source, githubUrl }: Props): JSX.Element {
+const outstaticComponents = {
+	...components,
+	img: ({ src, alt, width, height }: ComponentProps<'img'>) => (
+		<span style={{ display: 'block', textAlign: 'center' }}>
+			{/* eslint-disable-next-line @next/next/no-img-element */}
+			<img src={src} alt={alt} width={width} height={height} />
+		</span>
+	),
+};
+
+export function MDXContainer({
+	source,
+	githubUrl,
+	components: customComponents = components,
+}: Props & { components?: ComponentProps<typeof MDXRemote>['components'] }) {
 	return (
 		<>
-			<MDXRemote {...source} components={components} />
+			<MDXRemote {...source} components={customComponents} />
 
 			{githubUrl && (
 				<a className="my-6" href={githubUrl} target="_black" rel="noreferrer">
@@ -64,4 +48,8 @@ export default function OldMDXContainer({ source, githubUrl }: Props): JSX.Eleme
 			></div>
 		</>
 	);
+}
+
+export function OutstaticMDXContainer(props: Props) {
+	return <MDXContainer {...props} components={outstaticComponents} />;
 }

@@ -1,6 +1,6 @@
 import { link } from './styles';
 
-export const Footer = (): JSX.Element => {
+export const Footer = () => {
 	return (
 		<footer className="mt-6 mb-4">
 			<div className="flex align-center justify-center">

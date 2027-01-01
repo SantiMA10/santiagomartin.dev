@@ -1,14 +1,20 @@
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import NavItem from './NavItem';
 
-export default function NavBar(): JSX.Element {
-	const [mounted, setMounted] = useState(false);
+const subscribe = () => () => {};
+
+export default function NavBar() {
 	const { resolvedTheme, setTheme } = useTheme();
 
+	// The theme is unknown on the server, so wait for hydration before using it.
 	// https://github.com/pacocoursey/next-themes#avoid-hydration-mismatch
-	useEffect(() => setMounted(true), []);
+	const mounted = useSyncExternalStore(
+		subscribe,
+		() => true,
+		() => false,
+	);
 
 	return (
 		<div className="flex justify-between mb-4">

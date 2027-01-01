@@ -35,3 +35,5 @@ yarn-error.log*
 .vercel
 
 rss.xml
+*.tsbuildinfo
+next-env.d.ts
