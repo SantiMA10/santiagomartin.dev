@@ -1,17 +1,17 @@
 ---
 title: ¡Hola deno! 🦕
-status: 'published'
+status: published
 author:
-  name: 'Santi'
-  picture: 'https://avatars.githubusercontent.com/u/7255298?v=4'
-slug: 'hola-deno'
-description: 'Una nueva forma de utilizar TypeScript/JavaScript para crear aplicaciones en el lado del servidor más seguras.'
-publishedAt: '2020-03-09T10:53:07.000Z'
+  name: Santi
+  picture: https://avatars.githubusercontent.com/u/7255298?v=4
+slug: hola-deno
+description: Una nueva forma de utilizar TypeScript/JavaScript para crear aplicaciones en el lado del servidor más seguras.
+publishedAt: 2020-03-09T10:53:07.000Z
 ---
 
 ![Photo by Daiga Ellaby on Unsplash](/img/hello-deno.jpeg)
 
-El pasado 4 de mayo se publicó la 1.0.0-rc1 de deno, una nueva forma de utilizar JavaScript/TypeScript para crear aplicaciones en el lado del servidor.
+El pasado 4 de mayo se publicó la 1.0.0-rc1 de deno, una nueva forma de utilizar JavaScript/TypeScript para crear aplicaciones en el lado del servidor..
 
 https://deno.land/
 
@@ -25,7 +25,7 @@ Por lo que he podido probar estos días yo lo resumiria en 3:
 - **Seguro por defecto**, si queremos acceder a ciertos elementos del sistema como la red, entorno, sistema de fichero… tendremos que dar esos permisos cuando ejecutemos nuestros programas.
 - **Imports utilizando URLs** en lugar de un gestor de paquetes centralizado. Si utilizais goland os sonará el sistema.
 
-PD: Otra diferencia "importate" es el orden de las silabas no-de -> de-no 😜.
+PD: Otra diferencia "importate" es el orden de las silabas no-de -&gt; de-no 😜.
 
 # Show me the code! 😬
 
