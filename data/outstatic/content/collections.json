@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Pages",
+    "slug": "pages",
+    "path": "data/outstatic/content/pages",
+    "parent": null
+  },
+  {
+    "title": "Posts",
+    "slug": "posts",
+    "path": "data/outstatic/content/posts",
+    "parent": null
+  }
+]
