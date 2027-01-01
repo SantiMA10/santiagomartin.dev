@@ -9,7 +9,7 @@ description: Una nueva forma de utilizar TypeScript/JavaScript para crear aplica
 publishedAt: 2020-03-09T10:53:07.000Z
 ---
 
-![Photo by Daiga Ellaby on Unsplash](/img/hello-deno.jpeg)
+![Photo by Daiga Ellaby on Unsplash](/images/hello-deno.jpeg)
 
 El pasado 4 de mayo se publicó la 1.0.0-rc1 de deno, una nueva forma de utilizar JavaScript/TypeScript para crear aplicaciones en el lado del servidor..
 

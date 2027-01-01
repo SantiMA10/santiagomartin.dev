@@ -2,7 +2,8 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { Feed } from 'feed';
-import { getDocuments } from 'outstatic/server';
+
+import { getDocuments } from '../src/lib/documents.ts';
 
 (async function run() {
 	const author = {

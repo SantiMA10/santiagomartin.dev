@@ -9,7 +9,7 @@ description: 'GitHub Actions es el servicio de CI/CD de GitHub.'
 publishedAt: '2020-02-05T10:53:07.000Z'
 ---
 
-![¿Qué opináis de GitHub Actions?](/img/que-opinais-de-github-actions.png 'https://twitter.com/CDAOOC/status/1176224452151042054')
+![¿Qué opináis de GitHub Actions?](/images/que-opinais-de-github-actions.png 'https://twitter.com/CDAOOC/status/1176224452151042054')
 
 A lo mejor os preguntáis que son las GitHub Actions? Si vamos a [la web de GitHub](https://github.com/features/actions) nos dice:
 
